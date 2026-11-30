@@ -1,0 +1,10 @@
+<?php
+
+/**
+ * Opcional: copia como config.local.php si quieres otro archivo de base de datos.
+ * config.local.php no se sube al repositorio.
+ */
+
+define('OLIVIKAS_ENTORNO', 'local');
+
+// define('BD_RUTA', __DIR__ . '/datos/olivikas.sqlite');

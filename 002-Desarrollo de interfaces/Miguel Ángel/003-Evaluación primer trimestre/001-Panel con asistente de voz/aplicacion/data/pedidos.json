@@ -1,0 +1,24 @@
+{
+  "titulo": "Listado de pedidos",
+  "columnas": [
+    { "campo": "id", "etiqueta": "ID" },
+    { "campo": "fecha", "etiqueta": "Fecha" },
+    { "campo": "cliente", "etiqueta": "Cliente" },
+    { "campo": "producto", "etiqueta": "Producto" },
+    { "campo": "unidades", "etiqueta": "Unidades" },
+    { "campo": "total", "etiqueta": "Total" },
+    { "campo": "estado", "etiqueta": "Estado" }
+  ],
+  "registros": [
+    { "id": 101, "fecha": "2026-02-12", "cliente": "Laura Martínez García", "producto": "SSD Portable 2 TB", "unidades": 2, "total": 299, "estado": "Entregado" },
+    { "id": 102, "fecha": "2026-03-03", "cliente": "Carlos Navarro Pérez", "producto": "Portátil ProBook 15", "unidades": 4, "total": 2999.96, "estado": "Enviado" },
+    { "id": 103, "fecha": "2026-03-18", "cliente": "Pedro Salas Vidal", "producto": "Monitor UltraView 27", "unidades": 3, "total": 689.7, "estado": "Entregado" },
+    { "id": 104, "fecha": "2026-04-02", "cliente": "Lucía Ferrer Soler", "producto": "Disco NAS 4 TB", "unidades": 1, "total": 119, "estado": "Preparado" },
+    { "id": 105, "fecha": "2026-04-15", "cliente": "Hugo Beltrán Costa", "producto": "Impresora Oficina Láser", "unidades": 2, "total": 378, "estado": "Enviado" },
+    { "id": 106, "fecha": "2026-05-06", "cliente": "Elena Pardo Núñez", "producto": "Smartphone Nova X", "unidades": 6, "total": 2994, "estado": "Pendiente" },
+    { "id": 107, "fecha": "2026-05-20", "cliente": "Ana Gómez Pérez", "producto": "Teclado Mecánico K500", "unidades": 2, "total": 159.9, "estado": "Entregado" },
+    { "id": 108, "fecha": "2026-06-01", "cliente": "Sergio Molina Ruiz", "producto": "SSD Portable 2 TB", "unidades": 5, "total": 747.5, "estado": "Preparado" },
+    { "id": 109, "fecha": "2026-06-11", "cliente": "Javier Torres Romero", "producto": "Portátil ProBook 15", "unidades": 8, "total": 5999.92, "estado": "Pendiente" },
+    { "id": 110, "fecha": "2026-06-22", "cliente": "Nuria Campos León", "producto": "Monitor UltraView 27", "unidades": 10, "total": 2299, "estado": "Pendiente" }
+  ]
+}

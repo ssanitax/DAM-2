@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07101c" />
+    <title>Mechero y cigarro</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="vista"></canvas>
+
+    <section id="panel" aria-live="polite">
+      <!--
+      <p class="marca">Mano dominante</p>
+      <div class="manos" role="group" aria-label="Mano dominante">
+        <button type="button" data-mano="diestro">Diestro</button>
+        <button type="button" data-mano="zurdo">Zurdo</button>
+      </div>
+      -->
+      <p id="lados">Mechero a la izquierda. Cigarro a la derecha.</p>
+      <h1 id="nombre-gesto">Mechero en su sitio</h1>
+      <p id="accion">Cigarro en su sitio</p>
+      <p id="sensores">Cámara apagada.</p>
+      <button id="activar-mini" type="button" hidden disabled>Cargando modelos…</button>
+    </section>
+
+    <div id="pie">
+      <video id="camara" playsinline muted></video>
+      <aside id="leyenda">
+        <p class="marca">Cómo se usa</p>
+        <p>La mano izquierda mueve el cigarro. La derecha, el mechero.</p>
+        <p><strong>Mechero.</strong> Cierra el puño para cogerlo. Estira solo el índice para encender la llama. Abre la mano para soltarlo.</p>
+        <p><strong>Cigarro.</strong> Levanta el índice y el corazón en forma de V, separados, y deja plegados el anular y el meñique. Después junta esos dos dedos: así lo coges. Sigue la mano y acércalo a la boca para fumar. Para soltarlo, ábrelos otra vez o abre la mano.</p>
+        <p>La punta se enciende al tocar la llama. La ceniza se queda ahí. Junto al cenicero, sacude la mano arriba y abajo para soltarla.</p>
+        <p>Junta las cinco puntas de los dedos y el cigarro mira hacia abajo. Apóyalo en la mesa o en el cenicero para apagarlo: deja un rastro de ceniza.</p>
+      </aside>
+    </div>
+
+    <div id="arranque">
+      <div class="tarjeta">
+        <p class="marca">Empieza por aquí</p>
+        <h2>Mechero y cigarro.</h2>
+        <p>
+          La derecha lleva el mechero: puño cerrado para cogerlo, solo el índice estirado para la llama y la mano abierta para soltarlo.
+          La izquierda lleva el cigarro: levanta el índice y el corazón en forma de V y luego júntalos para cogerlo.
+          Junta las cinco puntas para ponerlo hacia abajo y apagarlo en la mesa.
+        </p>
+        <!--
+        <div class="manos" role="group" aria-label="Mano dominante">
+          <button type="button" data-mano="diestro">Diestro</button>
+          <button type="button" data-mano="zurdo">Zurdo</button>
+        </div>
+        -->
+        <p id="lados-intro" class="nota">Mechero a la izquierda. Cigarro a la derecha.</p>
+        <button id="activar" type="button" disabled>Cargando modelos…</button>
+        <button id="probar" type="button">Ver la escena</button>
+        <p id="error" class="error" hidden></p>
+      </div>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+          "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20/vision_bundle.mjs"
+        }
+      }
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

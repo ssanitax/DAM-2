@@ -1,0 +1,9 @@
+# Mecanografía del Conde Dos
+
+Mecanografía del Conde Dos es un programa de escritorio para practicar en español con un texto de verdad. Las frases de siempre se acaban memorizando, y al terminar solo queda una cifra de velocidad. Aquí pegas lo que quieras escribir, o pides una noticia o un artículo de Wikipedia, y escribes encima. Lo correcto se pone en verde y el fallo en rojo, letra a letra. Al acabar queda guardada la velocidad y, tecla por tecla, lo que has fallado.
+
+Al abrir eliges un perfil o creas uno nuevo. El perfil vive en el ordenador y no pide cuenta. Dentro hay cuatro pantallas: Zona libre, MejorIA, Estadísticas y Ajustes. En Zona libre está la práctica. En Estadísticas se ve qué tecla va peor, a partir de las sesiones de ese perfil. MejorIA coge esas letras y pide un texto nuevo, en español y con sentido, para volver a practicar justo lo que fallas. El modelo que escribe ese texto corre en el propio PC con Ollama. En Ajustes, o en la propia pantalla de MejorIA, se elige cuál de los modelos instalados usar. Si Ollama no está, Zona libre, las noticias y Wikipedia siguen igual. Todavía no hay un curso para colocar los dedos desde cero, ni un instalador: se arranca desde la carpeta aplicacion.
+
+La interfaz está en TypeScript, con Angular. Electron la abre como ventana de escritorio. Los perfiles y cada sesión se guardan en el disco y se quedan en el PC. Cuando MejorIA pide un texto, al modelo se le pasan las letras peores. Lo que devuelve se enseña antes de empezar a escribir, así se puede leer y decidir si sirve. Estadísticas y MejorIA miran las mismas sesiones, de la zona libre, de las noticias, de Wikipedia y de los textos generados, así que el texto nuevo sale de lo que de verdad se ha escrito.
+
+La siguiente práctica sale de tus fallos, y todo se queda en tu ordenador.

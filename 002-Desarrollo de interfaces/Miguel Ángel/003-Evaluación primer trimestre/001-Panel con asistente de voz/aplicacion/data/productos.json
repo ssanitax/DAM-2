@@ -1,0 +1,22 @@
+{
+  "titulo": "Listado de productos",
+  "columnas": [
+    { "campo": "id", "etiqueta": "ID" },
+    { "campo": "nombre", "etiqueta": "Producto" },
+    { "campo": "categoria", "etiqueta": "Categoría" },
+    { "campo": "precio", "etiqueta": "Precio" },
+    { "campo": "stock", "etiqueta": "Stock" },
+    { "campo": "fabricante", "etiqueta": "Fabricante" },
+    { "campo": "disponible", "etiqueta": "Disponible" }
+  ],
+  "registros": [
+    { "id": 1, "nombre": "Portátil ProBook 15", "categoria": "Informática", "precio": 749.99, "stock": 12, "fabricante": "TechNova", "disponible": "Sí" },
+    { "id": 2, "nombre": "Monitor UltraView 27", "categoria": "Informática", "precio": 229.9, "stock": 25, "fabricante": "UltraView", "disponible": "Sí" },
+    { "id": 3, "nombre": "Teclado Mecánico K500", "categoria": "Periféricos", "precio": 79.95, "stock": 40, "fabricante": "KeyMaster", "disponible": "Sí" },
+    { "id": 4, "nombre": "SSD Portable 2 TB", "categoria": "Almacenamiento", "precio": 149.5, "stock": 18, "fabricante": "DataFast", "disponible": "Sí" },
+    { "id": 5, "nombre": "Smartphone Nova X", "categoria": "Telefonía", "precio": 499, "stock": 0, "fabricante": "NovaMobile", "disponible": "No" },
+    { "id": 6, "nombre": "Ratón ErgoTrack", "categoria": "Periféricos", "precio": 34.5, "stock": 55, "fabricante": "KeyMaster", "disponible": "Sí" },
+    { "id": 7, "nombre": "Impresora Oficina Láser", "categoria": "Oficina", "precio": 189, "stock": 7, "fabricante": "Printa", "disponible": "Sí" },
+    { "id": 8, "nombre": "Disco NAS 4 TB", "categoria": "Almacenamiento", "precio": 119, "stock": 3, "fabricante": "DataFast", "disponible": "Sí" }
+  ]
+}

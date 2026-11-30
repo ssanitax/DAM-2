@@ -1,0 +1,1 @@
+-- 008 — OBSOLETO (la app ya no usa «cómo llegar»). No ejecutes este script.

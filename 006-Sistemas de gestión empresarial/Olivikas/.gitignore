@@ -1,0 +1,11 @@
+config.local.php
+.DS_Store
+Thumbs.db
+datos/gastos/*
+!datos/gastos/.gitkeep
+datos/subvenciones/*
+!datos/subvenciones/.gitkeep
+datos/*.sqlite
+datos/*.modelo.txt
+datos/*.sqlite-wal
+datos/*.sqlite-shm
