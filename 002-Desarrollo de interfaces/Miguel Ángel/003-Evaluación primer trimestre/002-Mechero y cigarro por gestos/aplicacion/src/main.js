@@ -17,6 +17,8 @@ const accionEl = document.querySelector("#accion");
 const sensoresEl = document.querySelector("#sensores");
 const ladosEl = document.querySelector("#lados");
 const ladosIntroEl = document.querySelector("#lados-intro");
+const usoIntroEl = document.querySelector("#uso-intro");
+const leyendaManosEl = document.querySelector("#leyenda-manos");
 
 const mundo = crearMundo(document.querySelector("#vista"));
 
@@ -29,12 +31,10 @@ let reloj = 0;
 probar.addEventListener("click", cerrarIntro);
 activar.addEventListener("click", abrirCamara);
 activarMini.addEventListener("click", abrirCamara);
-// Los botones de diestro y zurdo no se muestran. La mano queda fija en zurdo.
-// for (const boton of document.querySelectorAll("[data-mano]")) {
-//   boton.addEventListener("click", () => aplicarMano(boton.dataset.mano === "zurdo"));
-// }
-// aplicarMano(leerMano(), true);
-aplicarMano(true, true);
+for (const boton of document.querySelectorAll("[data-mano]")) {
+  boton.addEventListener("click", () => aplicarMano(boton.dataset.mano === "zurdo"));
+}
+aplicarMano(leerMano(), true);
 
 prepararVision()
   .then(() => {
@@ -95,8 +95,16 @@ function aplicarMano(esZurdo, inmediato = false) {
   const texto = zurdo
     ? "Mechero a la derecha. Cigarro a la izquierda."
     : "Mechero a la izquierda. Cigarro a la derecha.";
+  const uso = zurdo
+    ? "Zurdo es el modo de partida. La derecha lleva el mechero: puño cerrado para cogerlo, solo el índice estirado para la llama y la mano abierta para soltarlo. La izquierda lleva el cigarro: levanta el índice y el corazón en forma de V y luego júntalos para cogerlo."
+    : "Diestro pone la escena al revés. La izquierda lleva el mechero: puño cerrado para cogerlo, solo el índice estirado para la llama y la mano abierta para soltarlo. La derecha lleva el cigarro: levanta el índice y el corazón en forma de V y luego júntalos para cogerlo.";
+  const leyenda = zurdo
+    ? "La mano izquierda mueve el cigarro. La derecha, el mechero."
+    : "La mano derecha mueve el cigarro. La izquierda, el mechero.";
   ponerTexto(ladosEl, texto);
   ponerTexto(ladosIntroEl, texto);
+  ponerTexto(usoIntroEl, uso);
+  ponerTexto(leyendaManosEl, leyenda);
   for (const boton of document.querySelectorAll("[data-mano]")) {
     const activo = (boton.dataset.mano === "zurdo") === zurdo;
     boton.classList.toggle("activo", activo);
@@ -111,9 +119,9 @@ function aplicarMano(esZurdo, inmediato = false) {
 
 function leerMano() {
   try {
-    return localStorage.getItem("mano-dominante") === "zurdo";
+    return localStorage.getItem("mano-dominante") !== "diestro";
   } catch {
-    return false;
+    return true;
   }
 }
 

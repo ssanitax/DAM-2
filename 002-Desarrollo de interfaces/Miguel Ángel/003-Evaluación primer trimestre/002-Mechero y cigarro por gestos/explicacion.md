@@ -1,6 +1,6 @@
 # Mechero y cigarro por gestos
 
-Mechero y cigarro es una escena en tres dimensiones que se maneja con las manos, delante de la cámara. No hay ratón. La mano derecha lleva el mechero y la izquierda el cigarro. El puño lo coge, el índice estirado enciende la llama y la palma abierta lo suelta. Con la izquierda, la V y después los dedos juntos cogen el cigarro.
+Mechero y cigarro es una escena en tres dimensiones que se maneja con las manos, delante de la cámara. No hay ratón. Al entrar pregunta si eres diestro o zurdo. Zurdo es el modo de partida: la derecha lleva el mechero y la izquierda el cigarro. Diestro lo pone en espejo y cambia el objeto de mano. El puño lo coge, el índice estirado enciende la llama y la palma abierta lo suelta. La otra mano, con la V y después los dedos juntos, coge el cigarro.
 
 La punta se enciende al tocar la llama. El cigarro se consume, más rápido cerca de la boca, y entonces sale humo. Al apartar los dedos, se exhala. Sacudir cerca del cenicero suelta la ceniza. Apoyarlo en la mesa o en el cenicero lo apaga. Arriba, un texto dice qué está pasando. Al entrar se pide permiso para la cámara. La primera vez hace falta internet, para bajar los modelos de las manos y de la cara. Al recargar, el cigarro vuelve a estar entero.
 
