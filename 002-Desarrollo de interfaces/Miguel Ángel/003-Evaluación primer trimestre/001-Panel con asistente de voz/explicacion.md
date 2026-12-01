@@ -1,9 +1,0 @@
-# Panel con asistente de voz
-
-El panel es una sola pantalla partida en zonas. Arriba, la cabecera: el buscador, el botón Nuevo, el de noche y Cerrar sesión. A la izquierda, el menú. En el centro cambia lo que se ve: la tabla de clientes, los productos, los pedidos, los gráficos o el formulario. Encima de esa página se abren dos piezas sueltas: el cajón lateral, para ver o crear una ficha, y la ventana modal. Abajo a la derecha está el chat. Las columnas y el cajón se ensanchan arrastrando el borde.
-
-Se usa con el ratón y también hablando, que es otra forma de entrar en la misma pantalla. Se escribe en la caja del chat, o se pulsa el micrófono. «Nuevo cliente» abre el cajón. «Abrir gráficos» cambia el centro. «Buscar Laura» filtra el listado. «Modo noche» oscurece la página. Si un campo tiene el foco, el micrófono escribe ahí. El altavoz lee la respuesta. La pantalla de acceso pide email y contraseña, y al pulsar Entrar se abre el panel. Esas credenciales no se comprueban.
-
-Está en HTML, CSS y JavaScript. El esqueleto de la página es fijo, y las filas, las entradas del menú y el formulario salen de plantillas HTML que el JavaScript clona y rellena con los JSON. El modo noche es una clase en la página. La voz entra con `SpeechRecognition` y sale con `speechSynthesis`. Cada frase pasa primero por un intérprete en JavaScript, contra los JSON ya cargados: «ver a Laura» abre su ficha en el cajón, «teléfono de Carlos» dice el número, «clientes de Valencia» filtra la tabla. Si la frase no está en esa lista, se manda a `ollama.php`, que llama a phi4-mini y puede devolver una línea `ACCIONES:` para que la pantalla cambie de vista, busque o abra el formulario. Hay que servirlo con PHP, en Chrome o Edge. Sin Ollama, las órdenes y las consultas de datos siguen funcionando.
-
-Escribes o dices una frase corta y la pantalla cambia.
