@@ -1,19 +1,3 @@
-/*
-  Worker de UNA franja (una franja = un subproceso).
-
-  IDEA DEL EJERCICIO (no son los "bichitos" de clase):
-  - Hay PERSONAS (pocas, visibles) que caminan.
-  - El mapa se parte en franjas horizontales.
-  - Cada worker solo mueve/contagia a la gente de SU franja.
-  - Si alguien cruza el borde → se lo mandamos al maestro → al worker vecino
-    (eso es la SINCRONIZACIÓN / compartir info entre procesos).
-
-  Estados de cada persona:
-    0 = sano
-    1 = infectado
-    2 = recuperado
-*/
-
 const SANO = 0;
 const INFECTADO = 1;
 const RECUPERADO = 2;

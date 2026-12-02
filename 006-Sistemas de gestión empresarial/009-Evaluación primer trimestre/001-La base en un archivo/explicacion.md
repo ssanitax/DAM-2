@@ -1,15 +1,11 @@
-# Olivikas guarda la contabilidad en un archivo
+# La contabilidad del olivar, en un solo sitio
 
-Olivikas anota lo que cuesta y lo que rinde un olivar: gastos, cosechas, ventas y subvenciones. Lo primero es dónde se guarda. La base es un solo archivo, `datos/olivikas.sqlite`. La página está en HTML y PHP, y PHP es quien abre ese archivo con PDO. El navegador pide la pantalla y recibe ya el resultado.
+Hay familias que llevan tres fincas, un cuaderno en la guantera y las facturas repartidas entre el WhatsApp del grupo y la memoria de quien «lleva las cuentas». Llega la campaña y nadie sabe con seguridad cuánto se ha gastado, en qué olivar ni quién lo pagó. La hoja de cálculo la entiende solo una persona.
 
-La ruta está en `config.php`, en la constante `BD_RUTA`. Para dejar el archivo en otro sitio se copia `config.local.php.ejemplo` a `config.local.php` y se cambia esa constante. Si la carpeta `datos` no existe, PHP la crea al entrar. Si todavía no hay ningún usuario, la primera pantalla es el instalador: pide el usuario y la contraseña del administrador, y con eso ya se puede trabajar.
+Olivikas existe para eso. Anota lo que cuesta y lo que rinde cada finca: el gasoil, el tratamiento, la mano de obra, los kilos, los litros, lo que se vende y lo que llega de subvención. Cada cosa con su fecha, su finca y su importe.
 
-Quien abre el archivo es `obtenerConexion`, en `app.php`. La línea que cuenta es esta:
+Y lo guarda de una forma que cualquiera entiende: un solo archivo. No hace falta montar un servidor ni llamar a un técnico cada vez que se quiere una copia. Ese archivo es la contabilidad. Se puede guardar, copiar a un USB o dejarlo en la carpeta que la familia decida. Si esa carpeta no existe, la aplicación la crea al entrar. Si el archivo tampoco está, lo crea en ese momento.
 
-```php
-$conexion = new PDO('sqlite:' . $ruta);
-```
+La primera vez pide solo dos cosas: quién va a ser el administrador y con qué contraseña. A partir de ahí, cada dato tiene su sitio: las personas, las fincas, los gastos, las cosechas, las ventas y las subvenciones. Una factura no puede apuntar a un olivar que no existe. Y volver a entrar no borra lo ya anotado. Lo de octubre sigue ahí en febrero, cuando toca hacer cuentas.
 
-`$ruta` es el valor de `BD_RUTA`, así que PHP abre `datos/olivikas.sqlite`. Si el archivo todavía no está, SQLite lo crea en ese momento. Si la apertura falla, la función corta y avisa, en vez de seguir con una base a medias. Cada fila que se lee llega con el nombre de la columna, para poder pedir `$fila['importe']` y no un número de posición.
-
-Después, `PRAGMA foreign_keys = ON` obliga a que un gasto o una cosecha apunten a un olivar que exista. `inicializarEsquema` lee `sql/olivikas.sql`, quita los comentarios y ejecuta cada sentencia. Las tablas usan `CREATE TABLE IF NOT EXISTS`, así que entrar otra vez no borra lo anotado. Ahí quedan usuarios, olivares, gastos, cosechas, liquidaciones y subvenciones. Lo que se ve después, en los listados y en el panel, sale de estas tablas.
+En una explotación familiar el riesgo no es perder «la base de datos». Es perder el año: reconstruir los gastos de memoria, o justificar una subvención con papeles sueltos. Olivikas deja esa base en un archivo que se puede enseñar, copiar y conservar. El listado, la parte de cada socio y el balance salen de ahí.

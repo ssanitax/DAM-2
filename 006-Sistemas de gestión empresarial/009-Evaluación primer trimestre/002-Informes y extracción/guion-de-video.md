@@ -1,5 +1,3 @@
-Vídeo sin audio. Hace falta que ya haya gastos, cosechas, liquidaciones o subvenciones. Este es el segundo de los cuatro.
-
 1. Entrar. Menú Administración, Informes. Pulsar Gastos.
 2. En Buscar, escribir parte de una descripción que exista y pulsar Filtrar. Dejar la tabla reducida y la suma de debajo.
 3. Pulsar CSV y esperar a que se descargue.

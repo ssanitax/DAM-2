@@ -1,25 +1,13 @@
-# Esas tablas se leen en Informes
+# Cuando llega el gestor, el listado ya está hecho
 
-Con las tablas ya creadas, Informes las enseña en filas. En el menú de Administración se elige Gastos, Cosechas, Liquidaciones o Subvenciones. La tabla es del usuario que ha entrado y del olivar que marca el selector Viendo, arriba: todos, o uno concreto.
+Anotar no basta. El día que hay que justificar un gasto, pedir una subvención o sentarse con el gestor, lo que se necesita es encontrar la fila correcta en treinta segundos, decir cuánto suma y poder mandarlo sin pasarse la tarde copiando. Si la respuesta es rebuscar en el móvil, la explotación va tarde.
 
-Encima hay un año y una caja de búsqueda. Al pulsar Filtrar, PHP se queda con las filas de ese año y con las que contienen el texto. Si se pulsa una columna, ordena por ese campo. Debajo, la suma y la media de importes, kilos o litros.
+En Olivikas, Informes enseña gastos, cosechas, liquidaciones y subvenciones en una tabla clara: fecha, concepto, finca e importe. Encima hay un año y una caja de búsqueda. Se escribe una palabra —«gasoil», una finca, un proveedor— y la lista se queda con las filas de ese año que contienen ese texto. Si se pulsa una columna, ordena por ese dato. Debajo aparecen la suma y la media: cuánto se ha gastado, cuántos kilos, cuántos litros.
 
-```php
-if ($busqueda !== '') {
-    $aguja = textoMinusculas($busqueda);
-    $filas = array_values(array_filter(
-        $filas,
-        static function (array $fila) use ($aguja): bool {
-            $texto = textoMinusculas(implode(' ', array_map(
-                static fn ($valor): string => (string) $valor,
-                $fila
-            )));
-            return str_contains($texto, $aguja);
-        },
-    ));
-}
-```
+Se puede ver todo junto o una finca concreta. Siempre es lo de la persona que ha entrado. Quien no tiene que ver una finca, no la ve.
 
-El CSV usa el mismo listado. `contenidoCsv` escribe la cabecera y cada fila con `fputcsv`, separando por punto y coma, y el navegador descarga el archivo. En Extracción, el bloque JSON repite esas tablas por `api/consulta.php`. Toda la base es la ruta `salida`: columnas, filas y totales de los cuatro tipos, en un solo JSON. Hace falta la sesión; sin ella la respuesta es 401.
+Y cuando el gestor pide «mándamelo para Excel», un botón descarga el mismo listado, con los mismos filtros y los mismos totales, en un archivo que abre cualquier hoja de cálculo. Lo de la pantalla y lo que se envía son la misma cosa.
 
-Hasta aquí el importe de una fila es el que está guardado. Cuando una factura es de varias fincas, ese número se parte antes de llegar a esta tabla.
+Si otra herramienta necesita esos datos, también salen de una vez: las cuatro tablas, con sus columnas, sus filas y sus totales. Quien no ha entrado con su usuario no los ve.
+
+Esas cifras ya traen la parte que le toca a cada finca cuando la factura era de varias. El listado solo vale si cada número es el que de verdad corresponde, y si se puede filtrar, sumar y enviar sin reescribir el año.
